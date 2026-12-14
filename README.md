@@ -59,14 +59,20 @@ Keeps unnecessary files (`.git`, `.venv`, `__pycache__`, `screenshots/`, etc.) o
 
 ## Screenshots
 
+### Version 1
 **App in the browser (v1)**
-![v1](screenshots/browser-v1.png)
+![v1 browser](screenshots/browser-v1-gui.png)
 
+**docker ps (v1 running)**
+![v1 docker ps](screenshots/browser-v1-cli.png)
+
+### Version 2 — glassy purple theme
 **App in the browser (v2)**
-![v2](screenshots/browser-v2.png)
+![v2 browser](screenshots/v2-gui.png)
 
-**docker ps**
-![docker ps](screenshots/docker-ps.png)
+**docker ps (v2 running)**
+![v2 docker ps](screenshots/v2-cli.png)
 
+### Images
 **docker images (v1 and v2)**
 ![docker images](screenshots/docker-images.png)
