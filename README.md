@@ -41,11 +41,11 @@ docker logs project       # app logs
 ```
 
 ## Dockerfile explained
+## Dockerfile explained
 
 | Line | Explanation |
 |------|-------------|
 | `FROM python:3.13-slim` | Uses a small official Python image with a fixed version tag. |
-
 | `RUN apt-get update && apt-get install ... ffmpeg && rm -rf /var/lib/apt/lists/*` | Installs `ffmpeg` (needed for MP3/MP4 conversion) and deletes the apt cache to keep the image small. |
 | `WORKDIR /app` | Sets `/app` as the working directory inside the container. |
 | `COPY requirements.txt .` | Copies only the dependency list first, so Docker can cache the install step. |
