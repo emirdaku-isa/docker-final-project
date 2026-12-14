@@ -7,6 +7,63 @@ import glob
 # Page configuration
 st.set_page_config(page_title="YouTube Pro Downloader", layout="centered")
 
+# Glassy purple theme (v2)
+st.markdown(
+    """
+    <style>
+    /* Sfondi kryesor: gradient vjollcë */
+    [data-testid="stAppViewContainer"] {
+        background: linear-gradient(135deg, #1a0533 0%, #4b1d8f 45%, #8a2be2 75%, #c77dff 100%);
+        background-attachment: fixed;
+    }
+
+    /* Header-i i sipërm transparent */
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    /* Kutia e përmbajtjes: efekt xhami (glass) */
+    [data-testid="stMainBlockContainer"], .block-container {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        padding: 2.5rem 2rem !important;
+        margin-top: 3rem;
+    }
+
+    /* Fusha e URL-së me efekt xhami */
+    [data-testid="stTextInput"] input {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        color: #ffffff;
+    }
+
+    /* Butonat vjollcë */
+    .stButton > button, .stDownloadButton > button {
+        background: linear-gradient(90deg, #7b2ff7, #c77dff);
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        filter: brightness(1.15);
+        color: #ffffff;
+    }
+
+    /* Teksti i bardhë */
+    h1, p, label, span {
+        color: #ffffff !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # UI Styling and Headers
 st.title("YouTube Pro Downloader")
 st.markdown("Download your favorite YouTube content as **MP3 Audio** or **MP4 Video**.")
@@ -74,7 +131,7 @@ if st.button("Prepare Download"):
                             target_file = files[0]
                             # Clean filename to avoid OS/Browser path issues
                             clean_filename = os.path.basename(target_file)
-                            
+
                             # Read the file in binary mode and provide the download button
                             with open(target_file, "rb") as f:
                                 st.download_button(
